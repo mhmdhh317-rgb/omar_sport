@@ -1,0 +1,26 @@
+{
+  // Cloudflare Workers config for the Omar Sport store (OpenNext adapter).
+  // Deploy with:  npm run deploy   (see CLOUDFLARE.md)
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "omar-sport",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2025-10-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "omar-sport"
+    }
+  ],
+  // next/image optimization through Cloudflare Images
+  "images": {
+    "binding": "IMAGES"
+  },
+  "observability": {
+    "enabled": true
+  }
+}
